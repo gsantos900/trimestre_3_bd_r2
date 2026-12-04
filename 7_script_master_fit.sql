@@ -354,24 +354,17 @@ SELECT * FROM item_pedido;
 -- 10. Testar tabela diario_alimentar
 SELECT * FROM diario_alimentar;
 
+-- questão 6
 SELECT 
-    usu.nome,
-    sup.nome,
-    sup.preco_unitario
-FROM   
-    usuario usu
-
-    INNER JOIN 
-    suplemento sup 
-            ON sup.fk_suplemento = usu.id_suplemento,
-    INNER JOIN 
-     usuario usu 
-                ON sup.suplemento = usu.fk_suplemento;               
-    ORDER BY   
-        sup.nome ASC,
-        sup.preco_unitario ASC,
-        usu.nome ASC;
-    WERE usu.nome = 'carlos' and sup.nome = 'Wey Protein Isolado' and sup.preco_unitario = '189.90';   
-
-    ORDER BY usu.nome;
-
+  sf.fk_usuario AS id_usuario,
+  sf.fk_suplemento AS id_suplemento,
+  u.nome AS nome_usuario,
+  s.nome AS nome_suplemento,
+  s.preco_unitario AS preco_suplemento
+FROM usuario u
+INNER JOIN suplemento_favorito sf 
+  ON u.id_usuario = sf.fk_usuario
+INNER JOIN suplemento s 
+  ON s.id_suplemento = sf.fk_suplemento
+ORDER BY s.nome ASC
+LIMIT 4;
