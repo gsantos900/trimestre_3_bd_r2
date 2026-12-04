@@ -379,3 +379,16 @@ FROM pedido p
 INNER JOIN usuario u 
   ON p.fk_usuario = u.id_usuario
 ORDER BY p.valor_total DESC;
+
+-- questão 8
+
+SELECT 
+  p.id_pedido AS identificador_pedido,
+  u.nome AS nome_cliente,
+  cd.valor_desconto_fixo 
+FROM pedido p
+INNER JOIN usuario u 
+  ON p.fk_usuario = u.id_usuario
+INNER JOIN cupom_desconto cd 
+  ON p.fk_cupom_desconto = cd.id_cupom_desconto
+ORDER BY cd.valor_desconto_fixo DESC;
