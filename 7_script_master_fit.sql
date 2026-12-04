@@ -368,3 +368,14 @@ INNER JOIN suplemento s
   ON s.id_suplemento = sf.fk_suplemento
 ORDER BY s.nome ASC
 LIMIT 4;
+
+-- questão 7
+
+SELECT 
+  p.id_pedido AS identificador_pedido,
+  u.nome AS nome_cliente,
+  p.valor_total
+FROM pedido p
+INNER JOIN usuario u 
+  ON p.fk_usuario = u.id_usuario
+ORDER BY p.valor_total DESC;
